@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        :root {
+            --primary-pink: #ff4757;
+        }
+
+        body {
+            background: linear-gradient(45deg, #fff5f7, #ffe0e9);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 45px;
+            height: 60px;
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 1;
+            animation: floatUp 7s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(30deg); opacity: 0; }
+        }
+
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 8px 8px 18px 8px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            background-color: #fff;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 150px; /* Sabhi photos ki ek jaisi height */
+            /* Fixed: 'contain' use karne se puri photo dikhegi, cut nahi hogi */
+            object-fit: contain; 
+            background-color: #f8f8f8; /* Photo ke peeche ka khali area halke grey mein dikhega */
+            border-radius: 2px;
+            display: block;
+        }
+
+        @media (max-width: 400px) {
+            .polaroid img {
+                height: 110px; 
+            }
+        }
+
+        .p-1 { transform: rotate(-6deg); }
+        .p-2 { transform: rotate(6deg); }
+        .p-3 { transform: rotate(-4deg); }
+        .p-4 { transform: rotate(5deg); }
+
+        .card {
+            border: none;
+            border-radius: 30px;
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            width: 92%;
+            box-shadow: 0 20px 60px rgba(255, 71, 87, 0.15);
+            z-index: 10;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        #magic-btn {
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.4);
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .shayari {
+            color: #d81b60;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bday-audio" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Happy-Birthday-Music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="balloon-container"></div>
+
+    <div class="text-center container">
+        <button id="magic-btn" class="animate__animated animate__pulse animate__infinite">
+            🎁 Open Your Surprise ✨
+        </button>
+
+        <div id="wish-card" class="card mx-auto animate__animated">
+            <h2 class="text-danger fw-bold mb-2">Happy Birthday Prachi 🎂</h2>
+
+            <div class="collage-grid">
+                <div class="polaroid p-1"><img src="Images/Alok Kumar.jpg" alt="1"></div>
+                <div class="polaroid p-2"><img src="Images/Alok Kumar 2.jpg" alt="2"></div>
+                <div class="polaroid p-3"><img src="Images/Alok Kumar 3.jpg" alt="3"></div>
+                <div class="polaroid p-4"><img src="Images/Alok Kumar 4.jpg" alt="4"></div>
+            </div>
+
+            <div id="emotional-msg" style="display:none;" class="animate__animated animate__fadeIn">
+                <div class="shayari mb-2">
+                    "Khuda se kya maangu tere vaaste,<br>
+                    Sada khushiyon se bhare hon tere raaste...🌸"
+                </div>
+                <p id="typewriter" class="text-muted small fw-bold mb-2"></p>
+            </div>
+
+            <div class="mt-2 pt-2" style="border-top: 1px solid #eee;">
+                <p class="mb-0 small fw-bold text-danger">Sent with 😊 by [Alok Aarya]</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const btn = document.getElementById('magic-btn');
+        const card = document.getElementById('wish-card');
+        const audio = document.getElementById('bday-audio');
+        const emotionalMsg = document.getElementById('emotional-msg');
+        const typewriterElement = document.getElementById('typewriter');
+
+        const personalText = "You are the most amazing person I know. Stay blessed and keep shining always! ✨";
+        let index = 0;
+
+        function typeWriter() {
+            if (index < personalText.length) {
+                typewriterElement.innerHTML += personalText.charAt(index);
+                index++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            const colors = ['#ff4757', '#70a1ff', '#ff9ff3', '#feca57'];
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 7000);
+        }
+
+        btn.addEventListener('click', () => {
+            // audio.play().catch(e => console.log("Audio play blocked by browser."));
+            audio.play().catch(e => console.log("Music play blocked"));
+            btn.style.display = 'none';
+            card.style.display = 'block';
+            card.classList.add('animate__backInUp');
+
+            setInterval(createBalloon, 500);
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+            setTimeout(() => {
+                emotionalMsg.style.display = 'block';
+                typeWriter();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

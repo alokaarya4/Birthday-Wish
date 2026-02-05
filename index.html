@@ -115,7 +115,7 @@
 <body>
 
     <audio id="bday-audio" loop>
-        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Happy-Birthday-Music.mp3" type="audio/mpeg">
+        <source src="mymusic/happybirthday.mp3" type="audio/mpeg">
     </audio>
 
     <div id="balloon-container"></div>
@@ -129,16 +129,15 @@
             <h2 class="text-danger fw-bold mb-2">Happy Birthday Prachi 🎂</h2>
 
             <div class="collage-grid">
-                <div class="polaroid p-1"><img src="Images/Alok Kumar.jpg" alt="1"></div>
-                <div class="polaroid p-2"><img src="Images/Alok Kumar 2.jpg" alt="2"></div>
-                <div class="polaroid p-3"><img src="Images/Alok Kumar 3.jpg" alt="3"></div>
-                <div class="polaroid p-4"><img src="Images/Alok Kumar 4.jpg" alt="4"></div>
+                <div class="polaroid p-1"><img src="Images/prachi1.jpeg" alt="1"></div>
+                <div class="polaroid p-2"><img src="Images/prachi2.jpeg" alt="2"></div>
+                <div class="polaroid p-3"><img src="Images/prachi3.jpeg" alt="3"></div>
+                <div class="polaroid p-4"><img src="Images/prachi4.jpeg" alt="4"></div>
             </div>
 
             <div id="emotional-msg" style="display:none;" class="animate__animated animate__fadeIn">
                 <div class="shayari mb-2">
-                    "Khuda se kya maangu tere vaaste,<br>
-                    Sada khushiyon se bhare hon tere raaste...🌸"
+                    May this year bring you happiness, success, and everything your heart wishes for. Stay amazing always.🌸"
                 </div>
                 <p id="typewriter" class="text-muted small fw-bold mb-2"></p>
             </div>
@@ -157,7 +156,7 @@
         const emotionalMsg = document.getElementById('emotional-msg');
         const typewriterElement = document.getElementById('typewriter');
 
-        const personalText = "You are the most amazing person I know. Stay blessed and keep shining always! ✨";
+        const personalText = "You understood me deeply, supported me, and always stood by my side. For that, I am truly grateful from my heart. you have become a wonderful friend to me. ✨";
         let index = 0;
 
         function typeWriter() {
@@ -178,21 +177,30 @@
             setTimeout(() => balloon.remove(), 7000);
         }
 
-        btn.addEventListener('click', () => {
-            // audio.play().catch(e => console.log("Audio play blocked by browser."));
-            audio.play().catch(e => console.log("Music play blocked"));
-            btn.style.display = 'none';
-            card.style.display = 'block';
-            card.classList.add('animate__backInUp');
-
-            setInterval(createBalloon, 500);
-            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
-
-            setTimeout(() => {
-                emotionalMsg.style.display = 'block';
-                typeWriter();
-            }, 1500);
+       btn.addEventListener('click', () => {
+    // 1. Music Play karne ki koshish
+    audio.play()
+        .then(() => {
+            console.log("Music started playing successfully!");
+        })
+        .catch(error => {
+            console.error("Music play fail ho gaya: ", error);
+            alert("Gaana nahi chal paya. Check karein ki 'mymusic' folder mein sahi file hai ya nahi.");
         });
+
+    // Baki animations
+    btn.style.display = 'none';
+    card.style.display = 'block';
+    card.classList.add('animate__backInUp');
+
+    setInterval(createBalloon, 500);
+    confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+    setTimeout(() => {
+        emotionalMsg.style.display = 'block';
+        typeWriter();
+    }, 1500);
+});
     </script>
 </body>
 </html>
